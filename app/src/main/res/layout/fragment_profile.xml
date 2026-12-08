@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8F8FA"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="我的"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#1F2937" />
+
+        <TextView
+            android:id="@+id/tvUser"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textSize="14sp"
+            android:textColor="#EC4899"
+            android:layout_marginTop="2dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="14dp">
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:orientation="vertical" android:gravity="center" android:background="@drawable/bg_card" android:padding="10dp">
+                <TextView android:id="@+id/tvSales" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="0" android:textSize="20sp" android:textStyle="bold" android:textColor="#EC4899"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="记录数" android:textSize="11sp" android:textColor="#6B7280"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:orientation="vertical" android:gravity="center" android:background="@drawable/bg_card" android:padding="10dp" android:layout_marginStart="8dp">
+                <TextView android:id="@+id/tvQty" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="0" android:textSize="20sp" android:textStyle="bold" android:textColor="#3B82F6"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="总数量" android:textSize="11sp" android:textColor="#6B7280"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:orientation="vertical" android:gravity="center" android:background="@drawable/bg_card" android:padding="10dp" android:layout_marginStart="8dp">
+                <TextView android:id="@+id/tvRevenue" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="¥0" android:textSize="18sp" android:textStyle="bold" android:textColor="#059669"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="总金额" android:textSize="11sp" android:textColor="#6B7280"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:orientation="vertical" android:gravity="center" android:background="@drawable/bg_card" android:padding="10dp" android:layout_marginStart="8dp">
+                <TextView android:id="@+id/tvItems" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="0" android:textSize="20sp" android:textStyle="bold" android:textColor="#8B5CF6"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="物品种类" android:textSize="11sp" android:textColor="#6B7280"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="我的销售记录"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#374151"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="10dp" />
+
+        <LinearLayout
+            android:id="@+id/list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+    </LinearLayout>
+</ScrollView>

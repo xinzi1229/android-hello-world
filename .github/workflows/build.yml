@@ -36,13 +36,16 @@ jobs:
           name: app-debug-apk
           path: app/build/outputs/apk/debug/*.apk
 
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/pusan-yimai.apk
+
       - name: Publish APK to Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest app/build/outputs/apk/debug/app-debug.apk \
-            --title "Android Hello World - Debug APK" \
-            --notes "Automated build from commit ${GITHUB_SHA}" \
+          gh release create latest app/build/outputs/apk/debug/pusan-yimai.apk \
+            --title "浦三义卖 - Android 原生版" \
+            --notes "原生 Java 实现，默认后台 https://yimai.aicoat.top，可在设置页修改。Commit ${GITHUB_SHA}" \
             --latest
