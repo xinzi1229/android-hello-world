@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  issues: write
 
 jobs:
   build:
@@ -29,16 +28,23 @@ jobs:
           gradle-version: '8.2'
 
       - name: Build debug APK
-        id: build
-        run: gradle assembleDebug --no-daemon --stacktrace 2>&1 | tee build.log
+        run: gradle assembleDebug --no-daemon --stacktrace > build.log 2>&1 || echo "BUILD_FAILED=1" >> $GITHUB_ENV
+        continue-on-error: false
 
-      - name: Report build log on failure
-        if: failure()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit error log on failure
+        if: env.BUILD_FAILED == '1'
         run: |
-          { echo "Build failed on ${GITHUB_SHA}"; echo '```'; tail -300 build.log; echo '```'; } > /tmp/ci.log
-          gh issue create --title "ci-log $(date +%s)" --body-file /tmp/ci.log || true
+          git config user.name ci
+          git config user.email ci@local
+          git checkout -B ci-error
+          { echo "BUILD FAILED on ${GITHUB_SHA}"; echo '===================='; tail -400 build.log; } > error.txt
+          git add -f error.txt
+          git commit -m "ci: error log" || true
+          git push -f origin ci-error
+
+      - name: Fail if build failed
+        if: env.BUILD_FAILED == '1'
+        run: exit 1
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
